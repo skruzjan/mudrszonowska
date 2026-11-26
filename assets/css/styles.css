@@ -215,6 +215,16 @@ a:hover { color: var(--c-primary-hover); }
 .cta-band .btn-primary:hover { background: var(--c-primary-soft); }
 @media (min-width: 50rem) { .cta-band { grid-template-columns: 1fr auto; align-items: center; } }
 
+/* Sestra Emmy band (existing patients) */
+.section-tight { padding: 2rem 0 0; }
+.emmy-band {
+  background: var(--c-surface); border: 1px solid var(--c-border); border-left: 6px solid var(--c-accent);
+  border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); display: grid; gap: 1rem;
+}
+.emmy-band h2 { font-size: 1.4rem; margin-bottom: 0.3em; }
+.emmy-band p { margin: 0; color: var(--c-text-muted); }
+@media (min-width: 50rem) { .emmy-band { grid-template-columns: 1fr auto; align-items: center; } }
+
 /* Contact */
 .contact-grid { display: grid; gap: 2rem; }
 @media (min-width: 50rem) { .contact-grid { grid-template-columns: 1fr 1fr; } }

@@ -32,6 +32,15 @@ assets/js/form.js                validace a odeslání formuláře
 Vše, co je třeba doplnit, je označeno třídou `ph` (žluté zvýraznění) nebo hranatými závorkami `[ ]`.
 Najít je: `grep -rn 'class="ph"\|\[' --include=*.html .`
 
+## Sestra Emmy
+
+Odkaz pro stávající pacienty (objednání, recepty, dotazy) je na úvodu, v patičce všech stránek, na registraci a v kontaktu.
+Zatím vede na obecný portál `https://moje.sestraemmy.cz/` — nahradit přímým odkazem na profil ordinace:
+
+```bash
+grep -rl 'https://moje.sestraemmy.cz/' --include=*.html . | xargs sed -i 's#https://moje.sestraemmy.cz/#<URL-profilu-ordinace>#g'
+```
+
 ## Napojení formuláře
 
 V `registrace/index.html`:
