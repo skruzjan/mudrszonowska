@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="cs" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrace nových pacientů | MUDr. Szonowská</title>
+  <meta name="description" content="Online registrace nových pacientů od 18 let do ordinace praktického lékaře MUDr. [Jméno] Szonowská.">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Přeskočit na obsah</a>
+
+  <div class="notice" id="notice" role="status" hidden>
+    <div class="container"><div class="notice-body"></div></div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../">
+        <span class="brand-name">MUDr. <span class="ph">[Jméno]</span> Szonowská</span>
+        <span class="brand-sub">Praktická lékařka pro dospělé</span>
+      </a>
+      <a class="btn btn-secondary header-phone" href="tel:+420000000000">☎ <span class="ph">+420 000 000 000</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="../">Úvod</a></li>
+          <li><a href="../o-nas/">O nás</a></li>
+          <li><a href="../ordinacni-hodiny/">Ordinační hodiny</a></li>
+          <li><a href="../sluzby/">Služby</a></li>
+          <li><a href="./" aria-current="page">Registrace</a></li>
+          <li><a href="../kontakt/">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <h1>Registrace nových pacientů</h1>
+        <p>Přijímáme pacienty od 18 let. Vyplňte prosím krátký formulář — ozveme se vám a domluvíme první návštěvu.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container form-layout">
+
+        <div class="form-card">
+          <!--
+            FORM_ENDPOINT: replace with the form provider's URL.
+            - Web3Forms:  https://api.web3forms.com/submit  (+ hidden access_key below)
+            - Formspree:  https://formspree.io/f/<id>
+            - EU-hosted provider (preferred by the doctor — still to be chosen)
+            Without JS the browser posts normally; set the provider's redirect to ../registrace/dekujeme/.
+          -->
+          <form id="registration-form" action="FORM_ENDPOINT" method="POST" novalidate>
+            <!-- Provider settings (Web3Forms example; remove what your provider doesn't use) -->
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY">
+            <input type="hidden" name="from_name" value="Web ordinace MUDr. Szonowská">
+            <input type="hidden" name="redirect" value="https://[domena.cz]/registrace/dekujeme/">
+
+            <div class="form-grid">
+              <div class="field half">
+                <label for="jmeno">Jméno <span class="req" aria-hidden="true">*</span></label>
+                <input id="jmeno" name="jmeno" type="text" autocomplete="given-name" required minlength="2" maxlength="50" aria-describedby="jmeno-err">
+                <p class="error" id="jmeno-err" role="alert"></p>
+              </div>
+
+              <div class="field half">
+                <label for="prijmeni">Příjmení <span class="req" aria-hidden="true">*</span></label>
+                <input id="prijmeni" name="prijmeni" type="text" autocomplete="family-name" required minlength="2" maxlength="50" aria-describedby="prijmeni-err">
+                <p class="error" id="prijmeni-err" role="alert"></p>
+              </div>
+
+              <div class="field half">
+                <label for="datum_narozeni">Datum narození <span class="req" aria-hidden="true">*</span></label>
+                <input id="datum_narozeni" name="datum_narozeni" type="date" autocomplete="bday" required aria-describedby="dn-err">
+                <p class="error" id="dn-err" role="alert"></p>
+              </div>
+
+              <div class="field half">
+                <label for="telefon">Telefon <span class="req" aria-hidden="true">*</span></label>
+                <input id="telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="777 123 456" required aria-describedby="tel-hint tel-err">
+                <p class="hint" id="tel-hint">Na tento telefon vám zavoláme.</p>
+                <p class="error" id="tel-err" role="alert"></p>
+              </div>
+
+              <div class="field half">
+                <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint email-err">
+                <p class="hint" id="email-hint">Pošleme na něj potvrzení o přijetí.</p>
+                <p class="error" id="email-err" role="alert"></p>
+              </div>
+
+              <div class="field half">
+                <label for="pojistovna">Zdravotní pojišťovna <span class="req" aria-hidden="true">*</span></label>
+                <!-- Keep only insurers the practice has contracts with -->
+                <select id="pojistovna" name="pojistovna" required aria-describedby="poj-err">
+                  <option value="">Vyberte…</option>
+                  <option>111 – Všeobecná zdravotní pojišťovna (VZP)</option>
+                  <option>201 – Vojenská zdravotní pojišťovna (VoZP)</option>
+                  <option>205 – Česká průmyslová zdravotní pojišťovna (ČPZP)</option>
+                  <option>207 – Oborová zdravotní pojišťovna (OZP)</option>
+                  <option>209 – Zaměstnanecká pojišťovna Škoda (ZPŠ)</option>
+                  <option>211 – Zdravotní pojišťovna ministerstva vnitra (ZPMV)</option>
+                  <option>213 – Revírní bratrská pokladna (RBP)</option>
+                </select>
+                <p class="error" id="poj-err" role="alert"></p>
+              </div>
+
+              <fieldset class="field full">
+                <legend>Koho registrujete? <span class="req" aria-hidden="true">*</span></legend>
+                <div class="radio-row">
+                  <label><input type="radio" name="registrace_pro" value="Sebe" required> Sebe</label>
+                  <label><input type="radio" name="registrace_pro" value="Člena rodiny (18+)"> Člena rodiny (starší 18 let)</label>
+                </div>
+                <p class="error" role="alert"></p>
+              </fieldset>
+
+              <div class="field full">
+                <label for="poznamka">Poznámka <span style="font-weight:400;color:var(--c-text-muted)">(nepovinné)</span></label>
+                <textarea id="poznamka" name="poznamka" maxlength="300" aria-describedby="pozn-hint pozn-err poznamka-count"></textarea>
+                <p class="hint" id="pozn-hint">Např. kdy se vám nejlépe hodí zavolat. <strong>Prosím neuvádějte zdravotní údaje.</strong> <span id="poznamka-count">0 / 300</span></p>
+                <p class="error" id="pozn-err" role="alert"></p>
+              </div>
+
+              <!-- Honeypot: humans never see this; bots fill it in -->
+              <div class="hp" aria-hidden="true">
+                <label for="web">Nevyplňujte</label>
+                <input id="web" name="web" type="text" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="field full check">
+                <label>
+                  <input type="checkbox" name="souhlas" value="ano" required>
+                  <span>Souhlasím se zpracováním osobních údajů za účelem registrace podle
+                    <a href="../ochrana-osobnich-udaju/">zásad ochrany osobních údajů</a>. <span class="req" aria-hidden="true">*</span></span>
+                </label>
+                <p class="error" role="alert"></p>
+              </div>
+
+              <div class="full">
+                <button class="btn btn-primary" type="submit">Odeslat registraci</button>
+                <p class="hint" style="margin-top:0.5rem;color:var(--c-text-muted);font-size:0.9rem">Pole označená * jsou povinná.</p>
+              </div>
+            </div>
+
+            <div class="form-status" id="form-status" tabindex="-1" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="aside-card" aria-labelledby="jak-nadpis">
+          <h2 id="jak-nadpis">Jak registrace probíhá</h2>
+          <ol class="steps">
+            <li>Vyplníte formulář na této stránce.</li>
+            <li>Do <span class="ph">[N]</span> pracovních dnů vám zavoláme a domluvíme termín první návštěvy.</li>
+            <li>Na první návštěvu si přineste kartičku pojišťovny, doklad totožnosti a <span class="ph">[zprávy od předchozího lékaře / seznam léků]</span>.</li>
+            <li>Předchozí praktický lékař předá vaši dokumentaci k nám.</li>
+          </ol>
+          <hr style="border:0;border-top:1px solid var(--c-border);margin:1.5rem 0">
+          <p><strong>Spěcháte?</strong> Zavolejte nám na
+            <a href="tel:+420000000000"><span class="ph">+420 000 000 000</span></a>.</p>
+          <p style="margin:0;font-size:0.95rem;color:var(--c-text-muted)">V akutních případech volejte 155.</p>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2>MUDr. <span class="ph">[Jméno]</span> Szonowská</h2>
+          <p>Praktická lékařka pro dospělé<br><span class="ph">[Ulice a číslo, PSČ Obec]</span></p>
+          <p>IČO: <span class="ph">[00000000]</span> · IČZ: <span class="ph">[00000000]</span></p>
+        </div>
+        <div>
+          <h2>Kontakt</h2>
+          <ul>
+            <li><a href="tel:+420000000000"><span class="ph">+420 000 000 000</span></a></li>
+            <li><a href="mailto:ordinace@example.cz"><span class="ph">ordinace@example.cz</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Odkazy</h2>
+          <ul>
+            <li><a href="./">Registrace nových pacientů</a></li>
+            <li><a href="../ordinacni-hodiny/">Ordinační hodiny</a></li>
+            <li><a href="../ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">© 2026 MUDr. <span class="ph">[Jméno]</span> Szonowská. V akutních případech volejte 155.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/site.js"></script>
+  <script src="../assets/js/form.js"></script>
+</body>
+</html>
