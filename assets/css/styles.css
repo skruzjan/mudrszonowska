@@ -208,6 +208,9 @@ a:hover { color: var(--c-primary-hover); }
 .hours th { font-weight: 600; width: 35%; }
 .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
 .hours-grid { display: grid; gap: 2rem; }
+/* grid items may shrink below their content width (prevents horizontal scroll on phones) */
+.hours-grid > *, .contact-grid > *, .hero-grid > * { min-width: 0; }
+@media (max-width: 24rem) { .hours th, .hours td { padding: 0.65rem 0.75rem; } }
 @media (min-width: 50rem) { .hours-grid { grid-template-columns: 1.3fr 1fr; } }
 
 /* CTA band */
@@ -245,7 +248,8 @@ a:hover { color: var(--c-primary-hover); }
   display: grid; place-items: center; font-size: 1rem;
   background: var(--c-surface); border: 1px solid var(--c-border);
 }
-.location .map-placeholder { background: var(--c-surface); min-height: 16rem; }
+.location .map-placeholder { background: var(--c-surface); }
+@media (min-width: 50rem) { .location .map-placeholder { min-height: 16rem; } }
 
 dl.contact-list { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; }
 dl.contact-list dt { font-weight: 600; }
