@@ -22,7 +22,7 @@ registrace/index.html            registrační formulář
 registrace/dekujeme/index.html   cíl přesměrování bez JS
 ochrana-osobnich-udaju/          GDPR (kostra)
 notice.html                      oznámení nahoře na webu – edituje paní doktorka
-assets/css/styles.css            styly (barvy jsou placeholder)
+assets/css/styles.css            styly (fialová paleta: #593F91, #3E4950, #F5F4F0, #2664A6, #01A8A3)
 assets/js/site.js                menu + načtení oznámení
 assets/js/form.js                validace a odeslání formuláře
 ```
